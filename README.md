@@ -1,2 +1,2 @@
-# My-proyect
+# mi proyecto
 proyect-1°
