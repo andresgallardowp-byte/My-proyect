@@ -1,0 +1,313 @@
+/* Configuración General y Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    overflow-y: auto;
+    font-family: 'Arial', sans-serif;
+    background-color: #000000; /* Fondo base negro oscuro para un look moderno */
+}
+
+/* Barra de desplazamiento - Usando Rojo e institucional */
+body::-webkit-scrollbar {
+    width: 12px;
+}
+body::-webkit-scrollbar-track {
+    background: #1a1a1a; /* Fondo track negro */
+}
+body::-webkit-scrollbar-thumb {
+    background: #cc0000; /* Barra roja */
+    border-radius: 6px;
+    border: 2px solid #1a1a1a;
+}
+body::-webkit-scrollbar-thumb:hover {
+    background: #ff3333; /* Rojo brillante al pasar el cursor */
+}
+
+/* Fondo con el escudo institucional */
+#background {
+    background-image: url('../resources/escudo.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    height: 100vh;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    opacity: 0.20; /* Integrado sutilmente sobre el fondo negro */
+}
+
+/* Contenedor Principal */
+.container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+}
+
+
+
+
+
+
+
+
+/* Encabezado Principal (Azul Institucional) */
+#part1 {
+    background: linear-gradient(135deg, #003366, #0055a5); /* Degradado azul sólido y elegante */
+    padding: 35px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    border-bottom: 4px solid #cc0000; /* Línea divisoria roja */
+}
+
+.title-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.title-main {
+    color: #ffffff; /* Texto blanco para alto contraste sobre el azul */
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+}
+
+.title-sub {
+    color: #ffcc00; /* Un tono oro/amarillo sutil que suele acompañar los escudos, o puedes cambiarlo por blanco */
+    font-size: 1.6rem;
+    margin-top: 10px;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+/* Sección del Escudo y Botón */
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo {
+    max-width: 220px;
+    height: auto;
+    filter: drop-shadow(0px 5px 15px rgb(255, 0, 0)); /* Resalta el escudo sobre el fondo oscuro */
+}
+
+/* Botón de Acción (Rojo de Acento) */
+.button {
+    background-color: #cc0000;
+    color: #ffffff;
+    border: 2px solid transparent;
+    padding: 14px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 4px; /* Un diseño un poco más cuadrado y formal */
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(204, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.button:hover {
+    background-color: transparent;
+    border-color: #cc0000;
+    color: #cc0000;
+    box-shadow: 0 4px 15px rgba(204, 0, 0, 0.5);
+    transform: translateY(-2px);
+}
+
+
+
+
+
+
+
+
+
+
+/* Contenedor Exterior del Componente */
+.tablero-container {
+    background-color: #161616; /* Negro mate institucional */
+    border: 3px solid #262626;  /* Borde oscuro texturizado */
+    border-radius: 8px;
+    overflow: hidden; /* Mantiene las esquinas redondeadas impecables */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+/* Cabezal del Título */
+.tablero-header {
+    background: linear-gradient(90deg, #003366, #0055a5); /* Azul corporativo */
+    padding: 15px;
+    text-align: center;
+    border-bottom: 3px solid #cc0000; /* Línea de acento roja */
+}
+
+.tablero-header h4 {
+    color: #ffffff;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+/* El área deslizable (Carrusel) */
+.tablero-carrusel {
+    display: flex;
+    overflow-x: auto; /* Habilita el desplazamiento horizontal */
+    scroll-snap-type: x mandatory; /* Fuerza el efecto de "imán" al deslizar */
+    gap: 15px;
+    padding: 20px;
+    scroll-behavior: smooth;
+}
+
+/* Estilo para ocultar la barra de scroll clásica si deseas un look más limpio */
+.tablero-carrusel::-webkit-scrollbar {
+    height: 8px; /* Barra de scroll horizontal delgada */
+}
+.tablero-carrusel::-webkit-scrollbar-thumb {
+    background: #cc0000; /* Roja para combinar con el sitio */
+    border-radius: 4px;
+}
+
+/* Tarjetas individuales dentro del carrusel */
+.tarjeta-anuncio {
+    flex: 0 0 350px; /* En PC puedes cambiar esto, pero en móvil define el ancho de la tarjeta */
+    /* Por ejemplo: flex: 0 0 280px; (Fija cada anuncio a un ancho de 280px) */
+    scroll-snap-align: center; /* Alinea la tarjeta al centro al soltar el scroll */
+    border-radius: 6px;
+    overflow: hidden;
+    border: 2px solid #262626;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.tarjeta-anuncio:hover {
+    border-color: #cc0000; /* Brillo rojo al pasar el mouse */
+    transform: scale(1.02);
+}
+
+/* Control absoluto del tamaño de las imágenes */
+.tarjeta-anuncio img {
+    width: 100%;
+    height: 350px; /* Altura fija estándar para que todos los anuncios se vean simétricos */
+    object-fit: cover; /* Recorta y ajusta la imagen de forma inteligente sin deformarla */
+    display: block;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Contenedor del menú */
+.navbar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(22, 22, 22, 0.95); /* Negro mate con leve transparencia */
+    backdrop-filter: blur(5px); /* Efecto de cristal esmerilado detrás del menú */
+    border-bottom: 2px solid #cc0000; /* Línea delgada roja institucional */
+    z-index: 100; /* Se asegura de estar por encima de los títulos sticky */
+    display: flex;
+    justify-content: center;
+    padding: 15px 0;
+}
+
+/* Enlaces del menú */
+.navbar a {
+    color: #ffffff;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    margin: 0 20px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Efecto al pasar el cursor (Hover) */
+.navbar a:hover {
+    color: #cc0000; /* Cambia a rojo */
+}
+
+/* Línea animada debajo de cada opción al pasar el cursor */
+.navbar a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #cc0000; /* O puedes usar un tono dorado si prefieres */
+    transition: width 0.3s ease;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+
+
+
+
+
+
+
+/* Secciones de Información (Misión, Visión, Valores) */
+.info-section {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Títulos Sticky (Azul con borde Rojo) */
+.sticky {
+    position: sticky;
+    top: 45px;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    text-align: center;
+    background-color: #003366; /* Azul Oscuro */
+    color: #ffcc00;
+    padding: 24px;
+    font-size: 24px;
+    letter-spacing: 1px;
+    border-left: 6px solid #cc0000; /* Detalle elegante en rojo al lado izquierdo */
+    border-bottom: 2px solid #cc0000;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Cajas de Texto Modernas (Negro y Gris sobre fondo oscuro) */
+.text {
+    color: #e0e0e0; /* Gris claro para una lectura cómoda sobre fondo oscuro */
+    font-family: 'Arial', sans-serif; /* Cambiado a Arial para un aspecto más limpio y técnico */
+    font-size: 1.70rem;
+    line-height: 1.8;
+    text-align: justify;
+    padding: 25px;
+    background-color: #161616; /* Fondo gris muy oscuro / negro mate */
+    border: 1px solid #262626;
+    border-top: none; /* Se fusiona perfectamente con el título sticky */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
